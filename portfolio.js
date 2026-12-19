@@ -160,7 +160,7 @@ for (const project of projects) {
     card.setAttribute('aria-label', '播放 ' + project.title + '，' + project.time);
   }
   const cover = project.poster ?? project.frames[0][0];
-  card.innerHTML = `<div class="cover"><img alt="" loading="lazy" src="assets/${cover}"></div>
+  card.innerHTML = `<div class="cover"><img alt="" loading="lazy" decoding="async" src="assets/${cover}"></div>
     <small>${project.category} ${project.time || ''}</small><strong>${project.title} ↗</strong>
     <span>${project.role}</span>`;
   card.onclick = () => showProject(project);
@@ -176,12 +176,32 @@ dialog.onclick = event => {
 };
 const video = select('.backdrop video');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const connection = navigator.connection;
+let backgroundReady = false;
+let heroVisible = false;
+
+new IntersectionObserver(([entry]) => {
+  heroVisible = entry.isIntersecting;
+  syncPlayback();
+}, {threshold: 0.15}).observe(select('.hero'));
+
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    backgroundReady = true;
+    syncPlayback();
+  }, 1500);
+}, {once:true});
+connection?.addEventListener('change', syncPlayback);
 
 function syncPlayback() {
-  if (document.hidden || reduced.matches || dialog.open) {
+  const slowConnection = connection?.saveData ||
+    ['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
+  if (!backgroundReady || !heroVisible || slowConnection ||
+      document.hidden || reduced.matches || dialog.open) {
     video.pause();
     return;
   }
+  if (!video.hasAttribute('src')) video.src = video.dataset.src;
   video.muted = true;
   video.play().catch(() => {
     // Some mobile browsers require a gesture before inline playback.
