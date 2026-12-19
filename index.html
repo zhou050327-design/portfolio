@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#040914">
+  <title>周文杰 — 动画与影像作品集</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true">
+    <video muted loop playsinline webkit-playsinline preload="auto" poster="assets/poster.jpg" aria-hidden="true">
+      <source src="assets/singularity.mp4" type="video/mp4">
+      <source src="assets/singularity.webm" type="video/webm">
+    </video>
+  </div>
+<header>
+  <a class="brand" href="#top"><i></i> ZHOU WENJIE</a>
+  <nav><a href="#works">作品集</a><a href="#about">关于我</a><a href="#contact">联系我 ↗</a></nav>
+</header>
+<main id="top">
+  <section class="hero" aria-labelledby="name">
+    <div class="intro">
+      <small>动画专业　/　2027 届</small>
+      <h1 id="name">周文杰</h1>
+      <p>动画与 AI 影像创作</p>
+      <a class="open" href="#works">探索作品 <span>↓</span></a>
+    </div>
+  </section>
+  <section id="works">
+    <div class="section-title"><h2>精选作品</h2><small>SELECTED WORK</small></div>
+    <div class="grid"></div>
+  </section>
+  <section id="about">
+    <div><small>ABOUT</small><h2>周文杰</h2></div>
+    <div>
+      <h3>北京工业大学耿丹学院　动画专业本科　2027 届</h3>
+      <p>我用 Unreal Engine 搭建实时场景、设计分镜和布光，也用 AI Agent 辅助图像、视频制作与软件开发。曾参与海外 AI 影像项目《毒枭》，与团队一起制作影像素材和镜头画面。</p>
+    </div>
+  </section>
+</main>
+<footer id="contact"><div><small>联系我</small><a href="mailto:2565013904@qq.com">2565013904@qq.com ↗</a></div><a href="#top">回到顶部 ↑</a></footer>
+<dialog aria-labelledby="title">
+  <div class="bar"><small id="kind"></small><button id="previous" aria-label="上一个项目">←</button><button id="next" aria-label="下一个项目">→</button><button id="close" aria-label="关闭">关闭 ×</button></div>
+  <h2 id="title"></h2><p id="description"></p>
+  <div id="stills"></div>
+</dialog>
+</body>
+</html>

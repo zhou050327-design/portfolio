@@ -1,0 +1,157 @@
+:root {color-scheme:dark; --ice:#86e7ff; --pad:7vw; --line:#a3cfff33; background:#040914; color:#f4faff; font:16px Arial,"PingFang SC",sans-serif}
+* {box-sizing:border-box}
+body,h1,h2,h3,p {margin:0}
+a,button {color:inherit;text-decoration:none}
+button {font:inherit;background:none;border:0;padding:0;cursor:pointer}
+img {display:block;width:100%}
+header,nav,.brand,.bar,.section-title,footer,.intro small,.open {display:flex;align-items:center}
+header,.bar,footer {justify-content:space-between}
+header {position:absolute;z-index:2;width:100%;padding:28px var(--pad)}
+.brand {font-weight:700;gap:15px;letter-spacing:.13em;font-size:15px}
+.brand i {width:32px;height:32px;border-radius:50%;background:radial-gradient(circle,#031024 37%,#79eaff 44%,#1b6ea7 52%,transparent 66%);box-shadow:0 0 18px #329eff40;position:relative}
+.brand i:after {content:'';position:absolute;inset:45% -19%;background:linear-gradient(90deg,transparent,#d1faff,transparent);transform:rotate(-32deg)}
+small {font:12px/1.5 Menlo,monospace;letter-spacing:.09em;color:#97b1c9}
+nav {gap:38px;font-size:14px}
+nav a:last-child,.bar button {border:1px solid var(--line);border-radius:40px;padding:11px 21px;background:#85daff0a}
+nav a:hover,footer a:hover,.grid button:hover strong,.bar button:hover {color:var(--ice)}
+body {isolation:isolate}
+.backdrop {position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#030916 url("assets/poster.jpg") center/cover no-repeat}
+.backdrop video {width:100%;height:100%;object-fit:cover;display:block}
+.backdrop::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020816c9,transparent 57%),linear-gradient(#0107199c,transparent 27%,transparent 70%,#01071885)}
+.hero {position:relative;min-height:100vh;min-height:100svh}
+.intro {position:absolute;top:49%;transform:translateY(-50%);left:var(--pad)}
+.intro small {gap:14px;color:var(--ice);font-size:14px;letter-spacing:.15em}
+.intro small:before {content:'';width:38px;height:1px;background:var(--ice);box-shadow:0 0 8px #00baff}
+h1 {font:650 clamp(70px,8.4vw,154px)/1.14 "PingFang SC",sans-serif;letter-spacing:-.045em;margin:22px 0 18px;background:linear-gradient(115deg,#fff 30%,#9acaf6);background-clip:text;-webkit-background-clip:text;color:transparent}
+.intro p {font-size:clamp(21px,2vw,36px);letter-spacing:.13em;color:#d8e9fc}
+.open {margin-top:42px;gap:30px;padding:14px 24px;width:fit-content;background:#aeedff;color:#031424;border-radius:36px;font-size:15px;font-weight:600;box-shadow:0 0 30px #39acff25}
+.open span {font-size:20px}
+.open:hover {background:white;box-shadow:0 0 32px #33acff66}
+body:has(dialog[open]) {overflow:hidden}
+#works,#about,footer {background:rgb(3 9 21 / 76%)}
+
+#works,#about,footer {padding:58px var(--pad)}
+.section-title {gap:20px;margin-bottom:32px}
+h2 {font-size:clamp(30px,3vw,52px);letter-spacing:-.04em}
+.grid {display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.grid button {grid-column:span 2;min-width:0;text-align:left;display:flex;flex-direction:column;gap:7px;padding:0 0 14px;border:1px solid var(--line);border-radius:15px;overflow:hidden;background:#0a1220}
+.grid button:hover {border-color:#71dfff80;background:radial-gradient(320px circle at var(--x) var(--y),#184463,#0a1220)}
+@media(min-width:761px) and (max-width:1050px) { .grid button {grid-column:span 3} }
+.grid button>*:not(.cover) {margin-inline:20px}
+.cover {width:100%;aspect-ratio:1.8;overflow:hidden;margin-bottom:10px;background:#faf7f0}
+.cover img {height:100%;object-fit:cover}
+.grid img[src$="character.png"] {object-fit:contain}
+.grid img[src$="pattern-workspace.png"] {object-position:50% 75%}
+strong {font-size:clamp(19px,1.8vw,32px)}
+.grid span,#about p,dialog p {color:#b5c5d8;line-height:1.8;font-size:15px}
+#about {border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 2fr;gap:24px}
+#about p,dialog p {max-width:48em;margin-top:14px}
+footer a {display:block;margin-top:12px}
+footer div a {font-size:clamp(18px,3vw,54px);letter-spacing:-.03em}
+dialog {overflow-x:hidden;width:min(780px,94vw);border:1px solid var(--line);border-radius:20px;background:#081222;padding:0 4vw 32px;max-height:88svh;color:white}
+dialog::backdrop {background:#010714c9;backdrop-filter:blur(12px)}
+.bar {position:sticky;top:0;background:#081222;padding:16px 0;z-index:1}
+.bar button {font-size:14px}
+#stills a {display:block;margin-top:24px;color:#acc9e6;font-size:14px}
+#stills img {margin:0 auto 10px;max-height:55vh;object-fit:contain}
+@media(max-width:760px) {
+  :root {--pad:5vw}
+  header {padding-block:16px}
+  .brand {font-size:11px;gap:7px;letter-spacing:.06em}
+  .brand i {width:24px;height:24px}
+  nav a:nth-child(2) {display:none}
+  nav {gap:16px;font-size:13px}
+  nav a:last-child {padding:8px 12px}
+  .backdrop::after {background:linear-gradient(#010718b0,transparent 28%,#01071826 48%,#010718b5 78%,#01071885)}
+  .intro {top:auto;bottom:10svh;transform:none;text-shadow:0 2px 22px #0009}
+  h1 {font-size:clamp(54px,15vw,78px);margin:11px 0}
+  .intro small {font-size:12px}
+  .intro p {font-size:18px}
+  .open {margin-top:20px;padding:10px 18px;font-size:14px}
+  #works,#about,footer {padding-block:36px}
+  .grid,#about {display:flex;flex-direction:column;gap:22px}
+  .section-title {margin-bottom:22px;gap:14px}
+  .section-title small {font-size:10px}
+  .grid button {width:100%}
+  footer {flex-wrap:wrap;gap:16px;font-size:13px}
+}
+@keyframes rise {from {opacity:0;transform:translateY(24px);filter:blur(6px)} to {opacity:1;transform:none;filter:blur(0)}}
+@keyframes unveil {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0)}}
+@media(prefers-reduced-motion:no-preference) {
+  html {scroll-behavior:smooth}
+  .intro>*,dialog[open],dialog[open] #stills {animation:rise .72s cubic-bezier(.2,.75,.2,1) backwards}
+  .intro h1 {animation:unveil .85s .1s cubic-bezier(.16,.8,.3,1) backwards}
+  .intro p,dialog[open] #stills {animation-delay:.18s}
+  .open {animation-delay:.28s}
+  .grid button,#about {transition:opacity .65s,transform .7s cubic-bezier(.18,.76,.25,1),border-color .3s}
+  .grid button:not(.visible):not(:focus),#about:not(.visible):not(:focus-within) {opacity:0;transform:translateY(36px)}
+  .cover img,.open,.open span,nav a,strong {transition:transform .6s cubic-bezier(.2,.8,.3,1),color .3s,background .3s,box-shadow .3s}
+  .grid button:hover img {transform:scale(1.07)}
+  .open:hover span {transform:translateY(4px)}
+  .grid button:active,.open:active {transform:scale(.98)}
+}
+.bar {gap:7px}
+.bar small {margin-right:auto}
+.bar button {padding:0 12px;height:40px;min-width:40px}
+#previous,#next {font-size:18px}
+@media(max-width:760px) {
+  .bar small {font-size:10px;letter-spacing:0}
+}
+#works {background:linear-gradient(transparent,#030915c2 110px);padding-top:90px}
+@media (max-height:500px) {
+  .hero {min-height:480px}
+  .intro {top:110px;bottom:auto;transform:none}
+}
+#stills {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px;margin-top:24px}
+#stills a {margin:0}
+#stills a:only-child,#stills a[href*="pattern-"] {grid-column:1/-1}
+#stills img {height:auto;border-radius:6px}
+#stills a:hover {color:var(--ice)}
+#stills a:hover img {outline:1px solid var(--ice)}
+@media(max-width:680px) {
+  #stills {grid-template-columns:1fr}
+  #stills a {max-width:100%;justify-self:center}
+  #stills img {width:auto;max-width:100%}
+}
+
+.movie-card .cover {position:relative}
+.movie-card .cover::after {
+  content:'▶  播放短片';
+  position:absolute;
+  bottom:12px;
+  left:14px;
+  padding:8px 14px;
+  color:white;
+  background:#031024c9;
+  border:1px solid #a0eaff75;
+  border-radius:32px;
+  font-size:13px;
+  backdrop-filter:blur(8px);
+}
+.movie-card:hover .cover::after {background:#b3edff;color:#041827}
+dialog:has(video) {width:min(780px,94vw);padding-inline:clamp(12px,2vw,32px)}
+#stills video {grid-column:1/-1;width:100%;aspect-ratio:16/9;max-height:48svh;background:black;border-radius:8px}
+
+@media(min-width:1051px) {
+  .grid {grid-template-columns:repeat(12,1fr)}
+  .grid button {grid-column:span 3}
+  .grid button:nth-child(n+5) {grid-column:span 4}
+  .grid button:nth-child(n+5) .cover {max-height:170px}
+}
+@media(max-width:760px) {
+  .grid {gap:12px}
+  .grid button {
+    display:grid;
+    grid-template-columns:35% minmax(0,1fr);
+    grid-template-rows:auto auto auto;
+    gap:2px 12px;
+    align-content:center;
+    padding:8px;
+  }
+  .grid button>*:not(.cover) {margin-inline:0}
+  .grid button .cover {grid-row:1/4;margin:0;align-self:center;border-radius:6px}
+  .grid button small {font-size:10px}
+  .grid button span {font-size:12px;line-height:1.45}
+  .grid button strong {font-size:16px}
+  .movie-card .cover::after {content:'▶';left:5px;bottom:5px;padding:2px 6px;font-size:11px}
+}
